@@ -18,7 +18,7 @@ workspace:
   - packages/realm_generator/
 
 dev_dependencies:
-  melos: ^7.0.0
+  melos: ^8.10.1
 
 melos:
   ide:
@@ -46,8 +46,8 @@ melos:
         - build:dart
 
     build:dart:
-      run: dart run build_runner build
       exec:
+        command: dart run build_runner build
         concurrency: 1 # only one project at a time to keep output sane
       packageFilters:
         dependsOn: build_runner
@@ -66,8 +66,8 @@ melos:
         # - test:integration # sync not available on community edition
 
     test:unit:
-      run: dart test --concurrency=1 --coverage=coverage/ --file-reporter=json:test-results.json --reporter=github
       exec:
+        command: dart test --concurrency=1 --coverage=coverage/ --file-reporter=json:test-results.json --reporter=github
         concurrency: 1 # only one project at a time to keep output sane
       packageFilters:
         dependsOn: test
@@ -75,8 +75,8 @@ melos:
         flutter: false
 
     test:widget:
-      run: flutter test --concurrency=1 --coverage --reporter=github
       exec:
+        command: flutter test --concurrency=1 --coverage --reporter=github
         concurrency: 1 # only one project at a time to keep output sane
       packageFilters:
         dependsOn: flutter_test
@@ -85,16 +85,16 @@ melos:
         flutter: true
 
     test:integration:
-      run: >-
-        flutter test integration_test/all_tests.dart
-        --coverage
-        --dart-define=BAAS_URL='$BAAS_URL'
-        --dart-define=BAAS_DIFFERENTIATOR='$BAAS_DIFFERENTIATOR'
-        --device-id='$DEVICE_ID'
-        --file-reporter=json:test-results.json
-        --reporter=github
-        --suppress-analytics
       exec:
+        command: >-
+          flutter test integration_test/all_tests.dart
+          --coverage
+          --dart-define=BAAS_URL='$BAAS_URL'
+          --dart-define=BAAS_DIFFERENTIATOR='$BAAS_DIFFERENTIATOR'
+          --device-id='$DEVICE_ID'
+          --file-reporter=json:test-results.json
+          --reporter=github
+          --suppress-analytics
         concurrency: 1 # only one project at a time to keep output sane
       packageFilters:
         dependsOn: integration_test
@@ -109,11 +109,11 @@ melos:
 
     custom_format:
       description: Format code.
-      # while we wait for https://github.com/dart-lang/dart_style/issues/864
-      run: >-
-        find lib test hook integration_test -name '*.dart' -not -name '*.g.dart' -not -name '*.realm.dart' -not -name 'realm_bindings.dart' 2> /dev/null
-        | xargs dart format --line-length 160
       exec:
+        # while we wait for https://github.com/dart-lang/dart_style/issues/864
+        command: >-
+          find lib test hook integration_test -name '*.dart' -not -name '*.g.dart' -not -name '*.realm.dart' -not -name 'realm_bindings.dart' 2> /dev/null
+          | xargs dart format --line-length 160
         concurrency: 1 # only one project at a time to keep output sane
 
     lint:
@@ -128,16 +128,16 @@ melos:
       exec: dependency_validator
 
     lint:format:
-      # while we wait for https://github.com/dart-lang/dart_style/issues/864
-      run: >-
-        find lib test hook integration_test -name '*.dart' -not -name '*.g.dart' -not -name '*.realm.dart' -not -name 'realm_bindings.dart' 2> /dev/null
-        | xargs dart format --line-length 160 --output none --set-exit-if-changed
       exec:
+        # while we wait for https://github.com/dart-lang/dart_style/issues/864
+        command: >-
+          find lib test hook integration_test -name '*.dart' -not -name '*.g.dart' -not -name '*.realm.dart' -not -name 'realm_bindings.dart' 2> /dev/null
+          | xargs dart format --line-length 160 --output none --set-exit-if-changed
         concurrency: 1 # only one project at a time to keep output sane
 
     lint:pana:
-      run: pana --no-warning --exit-code-threshold 40 .
       exec:
+        command: pana --no-warning --exit-code-threshold 40 .
         concurrency: 1 # only one project at a time to keep output sane
       packageFilters:
         published: true
@@ -152,16 +152,16 @@ melos:
         - coverage:check
 
     coverage:check: # TODO: Increase to 90 eventually
-      run: coverde check 80
       exec:
+        command: coverde check 80
         concurrency: 1 # only one project at a time to keep output sane
       packageFilters:
         fileExists: coverage/lcov.info # by convention
 
     coverage:convert:
-      # The pub workspace hoists package_config.json to the workspace root.
-      run: format_coverage --packages=$MELOS_ROOT_PATH/.dart_tool/package_config.json --report-on=lib/ --in=coverage/test/ --lcov --out=coverage/lcov.info
       exec:
+        # The pub workspace hoists package_config.json to the workspace root.
+        command: format_coverage --packages=$MELOS_ROOT_PATH/.dart_tool/package_config.json --report-on=lib/ --in=coverage/test/ --lcov --out=coverage/lcov.info
         concurrency: 1 # only one project at a time to keep output sane
       packageFilters:
         dependsOn: test
@@ -214,5 +214,4 @@ melos:
         - build
         - test
         - coverage
-        - analyze
         - lint
