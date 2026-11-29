@@ -38,7 +38,7 @@ class PseudoType implements DartType {
   DartType get extensionTypeErasure => throw UnimplementedError();
 
   @override
-  String getDisplayString({bool withNullability = true}) {
+  String getDisplayString({bool withNullability = true, bool includePositionalParameterNames = false}) {
     if (withNullability && nullabilitySuffix == NullabilitySuffix.question) {
       return '$_name?';
     }
