@@ -21,7 +21,7 @@ resolution: workspace
 
 dependencies:
   analyzer: ">=13.3.0 <15.0.0"
-  build: ^4.0.6
+  build: ^5.0.0
   ejson_analyzer: ^0.4.1
   source_gen: ^4.2.3
 
